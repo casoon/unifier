@@ -16,20 +16,6 @@ scoring, constraint propagation. It is not a stand-alone replacement for OR-Tool
 Timefold — those are references for concepts (global constraints, score model), not a source of
 code to copy.
 
-## Architecture
-
-```
-DSL              — problem-building surface API (activity/resource/rule)
-Constraint Model — variable, domain, constraint graph (hypergraph)
-Solver Engine    — propagation, backtracking, Branch & Bound,
-                    local search, LNS, parallel portfolio
-Runtime          — incremental scoring, cancellation/timeout,
-                    anytime solving
-```
-
-The problem structure is a **constraint graph**, not a tree — a tree only appears while a solver
-works (the backtracking search tree, Branch & Bound branches).
-
 `unifier` is the CSP/COP layer in the stack `pathwise → unifier → schedulr → applications`. The
 scheduling primitives (`Activity`, `Interval`, `Resource`, `Group`) and their compiler stay in
 `unifier` as the foundation; `schedulr` wraps them behind its domain-neutral API and adds state
