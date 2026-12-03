@@ -316,14 +316,43 @@ impl ValidatedGraph {
             affected.extend(self.constraints_for_variable(variable));
         }
 
+        self.violations_among(&assignment, affected)
+    }
+
+    /// Checks the constraints adjacent to `variables` against `assignment` as it stands.
+    ///
+    /// The result is exactly what [`Self::check_incremental`] reports for a proposal that sets
+    /// each of `variables` to the value it already has in `assignment` — without copying the
+    /// assignment, so asking about many variables of one large assignment stays linear.
+    ///
+    /// # Complexity
+    /// Time: O(V + C_changed), where V is the number of variables asked about and C_changed the
+    /// total evaluation cost of distinct adjacent constraints. Space: O(C_changed).
+    pub fn check_adjacent(
+        &self,
+        assignment: &Assignment,
+        variables: &[VariableId],
+    ) -> Vec<ConstraintViolation> {
+        let mut affected = std::collections::BTreeSet::new();
+        for &variable in variables {
+            affected.extend(self.constraints_for_variable(variable));
+        }
+        self.violations_among(assignment, affected)
+    }
+
+    fn violations_among(
+        &self,
+        assignment: &Assignment,
+        affected: std::collections::BTreeSet<ConstraintId>,
+    ) -> Vec<ConstraintViolation> {
         affected
             .into_iter()
             .filter_map(|constraint_id| {
                 let constraint = self.get_constraint(constraint_id)?;
-                if constraint.is_satisfied(&assignment) {
+                if constraint.is_satisfied(assignment) {
                     return None;
                 }
-                let explanation = constraint.explain(&assignment);
+                let explanation = constraint.explain(assignment);
                 Some(ConstraintViolation {
                     constraint_id,
                     constraint_name: explanation.as_ref().map_or_else(

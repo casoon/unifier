@@ -10,6 +10,12 @@ the repository history records them after the fact, one commit per release.
 
 ## [Unreleased]
 
+### Added
+
+- **Constraint graph:** `ValidatedGraph::check_adjacent` checks the constraints around some
+  variables against an assignment as it stands, without copying the assignment — the same answer
+  `check_incremental` gives for unchanged values, linear instead of one copy per question.
+
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.22.1).
