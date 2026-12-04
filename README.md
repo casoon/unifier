@@ -104,7 +104,7 @@ and runtime (incremental scoring, cancellation).
 
 ```toml
 [dependencies]
-unifier = "0.6"
+unifier = "0.7"
 ```
 
 ## License

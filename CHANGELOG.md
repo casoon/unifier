@@ -10,6 +10,8 @@ the repository history records them after the fact, one commit per release.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
 ### Added
 
 - **Constraint graph:** `ValidatedGraph::check_adjacent` checks the constraints around some
