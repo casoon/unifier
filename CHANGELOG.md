@@ -10,6 +10,11 @@ the repository history records them after the fact, one commit per release.
 
 ## [Unreleased]
 
+### Changed
+
+- **Pages:** the project site uses the current shared theme (0.23.1).
+
+
 ## [0.7.0] - 2026-12-04
 
 ### Added
