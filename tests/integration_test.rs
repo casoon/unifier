@@ -262,6 +262,55 @@ fn test_incremental_check_matches_full_feasibility_without_search() {
 }
 
 #[test]
+fn test_check_adjacent_matches_incremental_check_of_unchanged_values() {
+    let mut builder = ModelBuilder::new();
+    let first = builder.new_interval("first", 0..=5, 3, 3..=8);
+    let second = builder.new_interval("second", 0..=5, 3, 3..=8);
+    let third = builder.new_interval("third", 0..=5, 1, 1..=6);
+    builder.add_no_overlap(&[first.clone(), second.clone()], &[3, 3]);
+    let graph = builder.build().expect("model should validate");
+
+    // `first` and `second` overlap; `third` is not part of that constraint.
+    let committed = HashMap::from([
+        (first.start(), 0),
+        (first.end(), 3),
+        (second.start(), 1),
+        (second.end(), 4),
+        (third.start(), 5),
+        (third.end(), 6),
+    ]);
+    for variables in [
+        vec![first.start(), first.end()],
+        vec![second.start(), second.end()],
+        vec![third.start(), third.end()],
+    ] {
+        let unchanged: Vec<_> = variables
+            .iter()
+            .map(|variable| (*variable, committed[variable]))
+            .collect();
+        let expected = graph.check_incremental(&committed, &unchanged);
+        let actual = graph.check_adjacent(&committed, &variables);
+        assert_eq!(actual.len(), expected.len());
+        for (actual, expected) in actual.iter().zip(&expected) {
+            assert_eq!(actual.constraint_id, expected.constraint_id);
+            assert_eq!(actual.message, expected.message);
+            assert_eq!(actual.involved, expected.involved);
+        }
+    }
+    assert_eq!(
+        graph
+            .check_adjacent(&committed, &[first.start(), first.end()])
+            .len(),
+        1
+    );
+    assert!(
+        graph
+            .check_adjacent(&committed, &[third.start(), third.end()])
+            .is_empty()
+    );
+}
+
+#[test]
 fn test_structured_explanations_for_scheduling_constraints() {
     use unifier::constraint::no_overlap::{NoOverlap, TaskInterval};
     use unifier::model::interval::DurationSpec;
