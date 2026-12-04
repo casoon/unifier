@@ -12,7 +12,7 @@ the repository history records them after the fact, one commit per release.
 
 ### Changed
 
-- **Pages:** the project site uses the current shared theme (0.23.1).
+- **Pages:** the project site uses the current shared theme (0.23.2).
 
 
 ## [0.7.0] - 2026-12-04
