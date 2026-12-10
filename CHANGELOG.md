@@ -12,6 +12,7 @@ the repository history records them after the fact, one commit per release.
 
 ### Changed
 
+- **Contributors:** the crate is published to crates.io from a tag workflow (`release-crates.yml`) through Trusted Publishing, after approval in the `crates-io` environment.
 - **Pages:** the project site uses the current shared theme (0.23.2).
 
 
