@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     casoonPages({
       name: 'unifier',
+      casoon: { path: '/softwareentwicklung/', label: 'Softwareentwicklung' },
       description:
         'Constraint satisfaction and optimization (CSP/COP) modelling and solver framework for Rust.',
       tagline: 'Constraint solver framework for Rust',
